@@ -29,7 +29,7 @@ acls:
 services:
   # ---------- Auth (GoTrue): rotas abertas ----------
   - name: auth-v1-open
-    url: http://auth:9999/verify
+    url: http://auth-$STACK_HOST_SUFFIX:9999/verify
     routes:
       - name: auth-v1-open
         strip_path: true
@@ -38,7 +38,7 @@ services:
     plugins:
       - name: cors
   - name: auth-v1-open-callback
-    url: http://auth:9999/callback
+    url: http://auth-$STACK_HOST_SUFFIX:9999/callback
     routes:
       - name: auth-v1-open-callback
         strip_path: true
@@ -47,7 +47,7 @@ services:
     plugins:
       - name: cors
   - name: auth-v1-open-authorize
-    url: http://auth:9999/authorize
+    url: http://auth-$STACK_HOST_SUFFIX:9999/authorize
     routes:
       - name: auth-v1-open-authorize
         strip_path: true
@@ -58,7 +58,7 @@ services:
 
   # ---------- Auth (GoTrue): resto, com apikey ----------
   - name: auth-v1
-    url: http://auth:9999/
+    url: http://auth-$STACK_HOST_SUFFIX:9999/
     routes:
       - name: auth-v1-all
         strip_path: true
@@ -90,7 +90,7 @@ services:
 
   # ---------- REST (PostgREST), com apikey ----------
   - name: rest-v1
-    url: http://rest:3000/
+    url: http://rest-$STACK_HOST_SUFFIX:3000/
     routes:
       - name: rest-v1-all
         strip_path: true
@@ -122,7 +122,7 @@ services:
 
   # ---------- postgres-meta: SOMENTE service_role ----------
   - name: meta
-    url: http://meta:8080/
+    url: http://meta-$STACK_HOST_SUFFIX:8080/
     routes:
       - name: meta-all
         strip_path: true
