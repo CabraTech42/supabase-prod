@@ -75,6 +75,12 @@ services:
           allow:
             - admin
             - anon
+      # Forca o Authorization a ser o apikey que o key-auth acabou de validar.
+      # Padrao oficial do Supabase: o PostgREST so valida o header Authorization.
+      - name: request-transformer
+        config:
+          headers:
+            Authorization: "Bearer:$(apikey)"
 
   # ---------- REST (PostgREST), com apikey ----------
   - name: rest-v1
@@ -88,13 +94,21 @@ services:
       - name: cors
       - name: key-auth
         config:
-          hide_credentials: true
+          # false: o header apikey precisa chegar ao request-transformer abaixo.
+          # Com true, o key-auth remove a credencial de QUALQUER header que
+          # contenha o mesmo valor - inclusive o Authorization: Bearer <apikey>,
+          # e o PostgREST passa a receber um JWT corrompido (JWSInvalidSignature).
+          hide_credentials: false
       - name: acl
         config:
           hide_groups_header: true
           allow:
             - admin
             - anon
+      - name: request-transformer
+        config:
+          headers:
+            Authorization: "Bearer:$(apikey)"
 
   # ---------- postgres-meta: SOMENTE service_role ----------
   - name: meta
