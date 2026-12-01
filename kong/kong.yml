@@ -77,10 +77,16 @@ services:
             - anon
       # Forca o Authorization a ser o apikey que o key-auth acabou de validar.
       # Padrao oficial do Supabase: o PostgREST so valida o header Authorization.
+      # No Kong 3.9 o campo headers do request-transformer e um ARRAY de strings
+      # no formato "Nome:Valor" (nao um record).
       - name: request-transformer
         config:
-          headers:
-            Authorization: "Bearer:$(apikey)"
+          # Kong 3.9: nao existe o campo "headers" direto. Os campos sao
+          # add/append/replace/remove/rename, e cada um recebe um record
+          # {body, headers, querystring}. "replace" substitui o valor do header.
+          replace:
+            headers:
+              - "Authorization:Bearer $(apikey)"
 
   # ---------- REST (PostgREST), com apikey ----------
   - name: rest-v1
@@ -107,8 +113,12 @@ services:
             - anon
       - name: request-transformer
         config:
-          headers:
-            Authorization: "Bearer:$(apikey)"
+          # Kong 3.9: nao existe o campo "headers" direto. Os campos sao
+          # add/append/replace/remove/rename, e cada um recebe um record
+          # {body, headers, querystring}. "replace" substitui o valor do header.
+          replace:
+            headers:
+              - "Authorization:Bearer $(apikey)"
 
   # ---------- postgres-meta: SOMENTE service_role ----------
   - name: meta
